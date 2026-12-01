@@ -328,7 +328,7 @@ class BondFRN:
         dy = 0.0001
 
         p0 = self.dirty_price_from_dm(
-            settle_dt, next_cpn, current_ibor - dy, future_ibor, dm
+            settle_dt, next_cpn, current_ibor, future_ibor, dm - dy
         )
 
         p1 = self.dirty_price_from_dm(
@@ -336,10 +336,10 @@ class BondFRN:
         )
 
         p2 = self.dirty_price_from_dm(
-            settle_dt, next_cpn, current_ibor + dy, future_ibor, dm
+            settle_dt, next_cpn, current_ibor, future_ibor, dm + dy
         )
 
-        conv = ((p2 + p0) - 2.0 * p1) / dy / dy / p1 / self.par
+        conv = ((p2 + p0) - 2.0 * p1) / dy / dy / p1
         return conv
 
     ###########################################################################
